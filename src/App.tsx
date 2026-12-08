@@ -3,7 +3,7 @@ import { motion, useInView, useScroll, useTransform, AnimatePresence } from 'fra
 import { 
   Zap, Sun, Ship, Settings, Phone, Mail, MapPin, 
   ChevronDown, Menu, X, ArrowRight, Award, 
-  Package, Truck, Wrench, Shield, Globe, Clock,
+  Package, Forklift, Wrench, Shield, Globe, Clock,
   Battery, CircuitBoard, Power, Building2, Star
 } from 'lucide-react';
 
@@ -74,7 +74,7 @@ function Navbar() {
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
     { name: 'Services', href: '#services' },
-    { name: 'Projects', href: '#projects' },
+    { name: 'Products', href: '#products' },
     { name: 'Team', href: '#team' },
     { name: 'Contact', href: '#contact' },
   ];
@@ -172,20 +172,40 @@ function HeroSection() {
   const y = useTransform(scrollYProgress, [0, 0.3], [0, -100]);
   const opacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
 
+   // Background images array
+  const heroImages = [
+    "https://image.qwenlm.ai/generated-images/de53d07a-b09a-42db-bcea-dffe6f8df24e/_result.png",
+    "https://image.qwenlm.ai/generated-images/eeb85814-0a98-4312-a4da-998aabb44ffc/_result.png",
+    "https://image.qwenlm.ai/generated-images/f8b60b34-6ed0-446f-b962-5241d07301d0/_result.png"
+  ];
+
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  // Auto-cycle images every 1 second
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % heroImages.length);
+    }, 3000); // Change every 3 seconds
+
+    return () => clearInterval(interval);
+  }, [heroImages.length]);
+
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0">
-        <img
-          src={publicAsset('lpi-building.png')}
-          alt="Power Generation"
-          className="w-full h-full object-cover"
-        />
+       {heroImages.map((image, index) => (
+          <img
+            key={index}
+            src={image}
+            alt={`Power Generation ${index + 1}`}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
+              index === currentImageIndex ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        ))}
         <div className="hero-overlay absolute inset-0" />
       </div>
-
-      {/* Subtle vignette glow */}
-      <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.55) 100%)' }} />
 
       {/* Content */}
       <motion.div style={{ y, opacity }} className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24 w-full">
@@ -218,7 +238,7 @@ function HeroSection() {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.55 }}
-            className="text-base sm:text-lg text-gray-200/90 max-w-xl mb-10 leading-relaxed"
+            className="text-base sm:text-lg text-secondary max-w-xl mb-10 leading-relaxed"
           >
             National-level power plants, heavy-industry equipment, and turn-key solutions
             for power generation, solar energy, and marine engineering.
@@ -237,10 +257,10 @@ function HeroSection() {
               Explore Services <ArrowRight size={18} />
             </a>
             <a
-              href="#projects"
+                href="#products"
               className="btn-glass px-8 py-4 rounded-full text-base font-semibold text-white flex items-center justify-center gap-2"
             >
-              View Projects
+                View Products
             </a>
           </motion.div>
         </div>
@@ -258,8 +278,8 @@ function HeroSection() {
           transition={{ duration: 2, repeat: Infinity }}
           className="flex flex-col items-center gap-2"
         >
-          <span className="text-xs text-white/60 tracking-widest">SCROLL</span>
-          <ChevronDown size={20} className="text-white/70" />
+          <span className="text-xs text-ink/60 tracking-widest">SCROLL</span>
+          <ChevronDown size={20} className="text-ink/70" />
         </motion.div>
       </motion.div>
     </section>
@@ -290,7 +310,6 @@ function AboutSection() {
                 alt="LPI engineer working on power control systems"
                 className="w-full h-[500px] object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent" />
             </div>
             
             {/* Floating badge */}
@@ -457,7 +476,6 @@ function ServicesSection() {
                   alt={service.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/50 to-transparent" />
                 
                 {/* Icon badge */}
                 <div className={`absolute top-4 right-4 w-14 h-14 rounded-xl bg-gradient-to-br ${service.color} flex items-center justify-center shadow-lg`}>
@@ -489,22 +507,21 @@ function ServicesSection() {
   );
 }
 
-// Projects Section
-function ProjectsSection() {
+// Product Categories Section
+function ProductCategoriesSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  const projects = [
-    { title: '20MW Gas Power Plant', location: 'Dawei', description: 'Gas generators synchronized with SCADA/HMI control, supplying electricity to entire Dawei region.', category: 'Power Plant', image: publicAsset('pdf-assets/dawei-power-plant.png') },
-    { title: '12MW Diesel Power Plant', location: 'Myeik', description: '29 units of diesel generators synchronized with automatic control systems supplying Myeik City.', category: 'Power Plant', image: publicAsset('pdf-assets/myeik-power-plant.png') },
-    { title: '14MW Gas Power Plant', location: 'Gangaw', description: '7 units of 2MW gas engines synchronized and stepped up to national grid.', category: 'Power Plant', image: publicAsset('pdf-assets/gangaw-power-plant.png') },
-    { title: 'Anankwin Hybrid Solar', location: 'Kayin State', description: '400KW solar-diesel hybrid power plant serving rural communities.', category: 'Solar', image: publicAsset('pdf-assets/anankwin-solar-replacement.png') },
-    { title: 'Glass Factory SCADA', location: 'Thanlyin', description: 'SCADA/HMI system with 33KV & 11KV panels, synchronizing 4 units of 1820KVA generators.', category: 'Control', image: publicAsset('pdf-assets/glass-factory-scada-replacement.png') },
-    { title: 'SMD Power Plant', location: 'HnitKayin', description: '8 units of 1.4MW diesel generators paralleling and stepping up to 33KV distribution.', category: 'Power Plant', image: publicAsset('pdf-assets/smd-power-plant-replacement.png') },
+  const categories = [
+    { title: 'Generator', icon: Zap },
+    { title: 'Outboard', icon: Ship },
+    { title: 'Forklift', icon: Forklift },
+    { title: 'Controller', icon: CircuitBoard },
+    { title: 'Solar', icon: Sun },
   ];
 
   return (
-    <section id="projects" className="py-24 relative overflow-hidden" ref={ref}>
+    <section id="products" className="py-24 relative overflow-hidden" ref={ref}>
       <div className="absolute inset-0 bg-gradient-to-b from-dark via-dark-medium to-dark" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -517,71 +534,36 @@ function ProjectsSection() {
         >
           <div className="flex items-center justify-center gap-3 mb-4">
             <div className="h-px w-8 bg-brand" />
-            <span className="text-brand font-medium tracking-wider uppercase text-sm">Our Portfolio</span>
+            <span className="text-brand font-medium tracking-wider uppercase text-sm">Product Categories</span>
             <div className="h-px w-8 bg-brand" />
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: 'var(--font-heading)' }}>
-            Featured <span className="gradient-text">Projects</span>
+            Featured <span className="gradient-text">Products</span>
           </h2>
           <p className="text-gray-400 text-lg">
-            From MW-level power plants to hybrid solar systems, we deliver engineering excellence across Myanmar.
+            Explore our product categories, from power generation and marine engines to material handling, controls, and solar solutions.
           </p>
         </motion.div>
 
-        {/* Projects Grid */}
+        {/* Product Categories Grid */}
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5"
         >
-          {projects.map((project, i) => (
+          {categories.map((category, i) => (
             <motion.div
               key={i}
-              variants={fadeInUp}
-              className="card-hover group relative glass rounded-2xl overflow-hidden"
-              onMouseMove={(event) => {
-                const card = event.currentTarget;
-                const rect = card.getBoundingClientRect();
-                card.style.setProperty('--spotlight-x', `${event.clientX - rect.left}px`);
-                card.style.setProperty('--spotlight-y', `${event.clientY - rect.top}px`);
-              }}
+              variants={scaleIn}
+              className="card-hover group glass rounded-2xl min-h-48 p-6 flex flex-col items-center justify-center text-center"
             >
-              <div className="relative h-52 overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/20 to-transparent" />
+              <div className="w-16 h-16 mb-5 rounded-2xl bg-brand/10 border border-brand/15 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                <category.icon aria-hidden="true" size={32} strokeWidth={1.8} className="text-brand" />
               </div>
-
-              <div className="relative p-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand text-xs font-medium mb-4">
-                  <div className="w-1.5 h-1.5 rounded-full bg-brand" />
-                  {project.category}
-                </div>
-
-                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-brand transition-colors">
-                  {project.title}
-                </h3>
-                
-                <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
-                  <MapPin size={14} />
-                  {project.location}
-                </div>
-
-                <p className="text-gray-400 text-sm leading-relaxed">
-                  {project.description}
-                </p>
-              </div>
-
-              <div
-                className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                style={{
-                  background: 'radial-gradient(260px circle at var(--spotlight-x) var(--spotlight-y), rgba(0, 136, 55, 0.20), transparent 70%)',
-                }}
-              />
+              <h3 className="text-lg font-bold text-white group-hover:text-brand transition-colors">
+                {category.title}
+              </h3>
             </motion.div>
           ))}
         </motion.div>
@@ -596,14 +578,14 @@ function PartnersSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const partners = [
-    { name: 'Mitsubishi Heavy Industries', type: 'Engine & Turbo Charger', logo: publicAsset('partners/mitsubishi.png') },
-    { name: 'Pramac', type: 'Power Generation, Italy', logo: publicAsset('partners/pramac.svg') },
-    { name: 'Mercury Marine', type: 'Marine Engines', logo: publicAsset('partners/mercury-marine.jpg') },
-    { name: 'Mercruiser', type: 'Marine Systems', logo: publicAsset('partners/mercruiser.png') },
-    { name: 'Yamaha Marine', type: 'Outboard Engines', logo: publicAsset('partners/yamaha.svg') },
-    { name: 'Siemens', type: 'Busway Systems', logo: publicAsset('partners/siemens.svg') },
-    { name: 'Cummins', type: 'Diesel Generators', logo: publicAsset('partners/cummins.svg') },
-    { name: 'Maximal', type: 'Forklift Systems', logo: publicAsset('partners/maximal.svg') },
+    { name: 'Mitsubishi Heavy Industries', logo: publicAsset('partners/mitsubishi.png') },
+    { name: 'Pramac', logo: publicAsset('partners/pramac.svg') },
+    { name: 'Mercury Marine', logo: publicAsset('partners/mercury-marine.jpg') },
+    { name: 'Mercruiser', logo: publicAsset('partners/mercruiser.png') },
+    { name: 'Yamaha Marine', logo: publicAsset('partners/yamaha.svg') },
+    { name: 'Siemens', logo: publicAsset('partners/siemens.svg') },
+    { name: 'Cummins', logo: publicAsset('partners/cummins.svg') },
+    { name: 'Maximal', logo: publicAsset('partners/maximal.svg') },
   ];
 
   return (
@@ -623,33 +605,31 @@ function PartnersSection() {
           <p className="text-gray-400">Authorized distributor for world-leading brands</p>
         </motion.div>
 
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          className="grid grid-cols-2 sm:grid-cols-4 gap-4"
-        >
-          {partners.map((partner, i) => (
-            <motion.div
-              key={i}
-              variants={scaleIn}
-              className="glass rounded-xl p-5 text-center card-hover group"
-            >
-              <div className="h-20 mb-4 rounded-lg bg-white flex items-center justify-center p-3">
-                <img
-                  src={partner.logo}
-                  alt={`${partner.name} logo`}
-                  loading="lazy"
-                  className="max-h-full max-w-full object-contain"
-                />
+        <div className="partner-marquee-viewport" role="region" aria-label="Partner logos">
+          <div className="partner-marquee-track flex w-max">
+            {[0, 1].map((copy) => (
+              <div
+                key={copy}
+                aria-hidden={copy === 1}
+                className="flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14"
+              >
+                {partners.map((partner) => (
+                  <div
+                    key={partner.name}
+                    className="flex h-24 w-40 shrink-0 items-center justify-center sm:w-48"
+                  >
+                    <img
+                      src={partner.logo}
+                      alt={copy === 0 ? `${partner.name} logo` : ''}
+                      loading="lazy"
+                      className="max-h-14 max-w-[85%] object-contain"
+                    />
+                  </div>
+                ))}
               </div>
-              <h4 className="text-sm font-semibold text-white group-hover:text-brand transition-colors">
-                {partner.name}
-              </h4>
-              <p className="text-xs text-gray-500 mt-1">{partner.type}</p>
-            </motion.div>
-          ))}
-        </motion.div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -887,7 +867,7 @@ function ContactSection() {
                     <label className="text-sm text-gray-400 mb-1 block">Full Name</label>
                     <input
                       type="text"
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-brand/50 focus:outline-none focus:ring-1 focus:ring-brand/50 transition-all"
+                      className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-ink placeholder-gray-500 focus:border-brand/50 focus:outline-none focus:ring-1 focus:ring-brand/50 transition-all"
                       placeholder="Your name"
                     />
                   </div>
@@ -895,7 +875,7 @@ function ContactSection() {
                     <label className="text-sm text-gray-400 mb-1 block">Email</label>
                     <input
                       type="email"
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-brand/50 focus:outline-none focus:ring-1 focus:ring-brand/50 transition-all"
+                      className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-ink placeholder-gray-500 focus:border-brand/50 focus:outline-none focus:ring-1 focus:ring-brand/50 transition-all"
                       placeholder="your@email.com"
                     />
                   </div>
@@ -904,7 +884,7 @@ function ContactSection() {
                   <label className="text-sm text-gray-400 mb-1 block">Subject</label>
                   <input
                     type="text"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-brand/50 focus:outline-none focus:ring-1 focus:ring-brand/50 transition-all"
+                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-ink placeholder-gray-500 focus:border-brand/50 focus:outline-none focus:ring-1 focus:ring-brand/50 transition-all"
                     placeholder="How can we help?"
                   />
                 </div>
@@ -912,7 +892,7 @@ function ContactSection() {
                   <label className="text-sm text-gray-400 mb-1 block">Message</label>
                   <textarea
                     rows={4}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-brand/50 focus:outline-none focus:ring-1 focus:ring-brand/50 transition-all resize-none"
+                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-ink placeholder-gray-500 focus:border-brand/50 focus:outline-none focus:ring-1 focus:ring-brand/50 transition-all resize-none"
                     placeholder="Tell us about your project..."
                   />
                 </div>
@@ -934,7 +914,7 @@ function ContactSection() {
 // Footer
 function Footer() {
   return (
-    <footer className="relative py-16 border-t border-white/5">
+    <footer className="relative py-16 border-t border-gray-200">
       <div className="absolute inset-0 bg-dark" />
       
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -995,7 +975,7 @@ function Footer() {
             <ul className="space-y-3">
               {[
                 { name: 'About Us', href: '#about' },
-                { name: 'Our Projects', href: '#projects' },
+                { name: 'Products', href: '#products' },
                 { name: 'Our Team', href: '#team' },
                 { name: 'Contact', href: '#contact' },
                 { name: 'Company Profile (PDF)', href: 'https://www.lpimyanmar.com/Company%20Profile%202023%20final.pdf' },
@@ -1030,12 +1010,12 @@ function Footer() {
 // Main App
 export default function App() {
   return (
-    <div className="bg-dark text-white overflow-x-hidden">
+    <div className="bg-dark text-ink overflow-x-hidden">
       <Navbar />
       <HeroSection />
       <AboutSection />
       <ServicesSection />
-      <ProjectsSection />
+      <ProductCategoriesSection />
       <PartnersSection />
       <TeamSection />
       <ClientsSection />
