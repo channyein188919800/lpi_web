@@ -78,9 +78,12 @@ export default function AboutPage() {
       <main>
         <section className="relative flex min-h-[420px] items-center overflow-hidden sm:min-h-[500px]">
           <img
-            src={publicAsset("lpi-building.png")}
+            src={publicAsset("optimized/lpi-building.webp")}
             alt="Linear Power International office building"
             className="absolute inset-0 h-full w-full object-cover"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/55 to-ink/10" />
           <div className="relative mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
@@ -104,9 +107,11 @@ export default function AboutPage() {
             <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
               <div className="relative">
                 <img
-                  src={publicAsset("2010 office.png")}
+                  src={publicAsset("optimized/2010-office.webp")}
                   alt="Linear Power International's 2010 office with a generator displayed outside"
                   className="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="absolute -bottom-5 right-5 rounded-2xl border border-brand/15 bg-white px-5 py-4 shadow-lg sm:right-8">
                   <span className="block text-2xl font-bold text-brand">2010</span>

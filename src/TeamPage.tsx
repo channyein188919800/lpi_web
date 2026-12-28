@@ -926,7 +926,7 @@ function LifeSection() {
         >
           <motion.figure className="tp-bento-item tp-bento-field" variants={fadeUp}>
             <img
-              src={asset("lpi-engineering-team.png")}
+              src={asset("optimized/engineering-team.webp")}
               alt="LPI engineer servicing solar inverters and control panels on site"
               loading="lazy"
             />
@@ -939,7 +939,7 @@ function LifeSection() {
 
           <motion.figure className="tp-bento-item tp-bento-home" variants={fadeUp}>
             <img
-              src={asset("lpi-building.png")}
+              src={asset("optimized/lpi-building.webp")}
               alt="Linear Power International head office building in Yangon"
               loading="lazy"
             />
@@ -964,7 +964,7 @@ function LifeSection() {
 
           <motion.figure className="tp-bento-item tp-bento-history" variants={fadeUp}>
             <img
-              src={asset("2010 office.png")}
+              src={asset("optimized/2010-office.webp")}
               alt="Linear Power International's first office in 2010"
               loading="lazy"
             />

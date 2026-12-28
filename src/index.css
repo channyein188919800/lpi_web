@@ -157,7 +157,7 @@
 }
 
 .partner-marquee-track {
-  animation: partner-marquee 50s linear infinite;
+  animation: partner-marquee 28s linear infinite normal;
   will-change: transform;
 }
 

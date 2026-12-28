@@ -19,7 +19,7 @@ const categories = {
       {
         name: "Power Plant Solutions",
         description: "Complete MW-level power plant engineering, installation, controls, and support.",
-        image: "pdf-assets/power-generation-replacement.png",
+        image: "optimized/power-generation.webp",
       },
       {
         name: "Replacement & Modernization",
@@ -47,7 +47,7 @@ const categories = {
       {
         name: "Marine Engineering",
         description: "Survey, installation, repair, maintenance, and replacement of marine systems.",
-        image: "pdf-assets/marine-engineering-replacement.png",
+        image: "optimized/marine-engineering.webp",
       },
     ],
   },
@@ -70,7 +70,7 @@ const categories = {
       {
         name: "Forklift Service",
         description: "Parts supply, inspection, maintenance, and reliable after-sales support.",
-        image: "lpi-engineering-team.png",
+        image: "optimized/engineering-team.webp",
       },
     ],
   },
@@ -83,7 +83,7 @@ const categories = {
       {
         name: "SCADA & HMI",
         description: "Operator interfaces and real-time visualization for power and industrial systems.",
-        image: "pdf-assets/control-solutions-replacement.png",
+        image: "optimized/control-solutions.webp",
       },
       {
         name: "Remote Monitoring",
@@ -106,7 +106,7 @@ const categories = {
       {
         name: "Solar Power Systems",
         description: "Grid-tied and off-grid systems designed around your site and operating requirements.",
-        image: "pdf-assets/solar-solutions-replacement.png",
+        image: "optimized/solar-solutions.webp",
       },
       {
         name: "Hybrid Solar-Diesel",
@@ -168,6 +168,8 @@ export default function ProductCategoryPage() {
                       src={publicAsset(product.image)}
                       alt={product.name}
                       className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                   <div className="p-6">

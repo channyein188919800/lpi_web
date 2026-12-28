@@ -3762,6 +3762,6 @@
   }
 }
 
-
-
-
+.partner-marquee-track {
+  animation: partner-marquee 28s linear infinite normal !important;
+}

@@ -7,7 +7,7 @@ import {
   Zap, Sun, Ship, Settings, Phone, Mail, MapPin, 
   ChevronDown, Menu, X, ArrowRight, ArrowUpRight, Award, 
   Package, Forklift, Wrench, Shield, Globe, Clock,
-  Battery, CircuitBoard, Power, Building2, Star
+  Battery, CircuitBoard, Power, Building2
 } from 'lucide-react';
 
 // Animation variants
@@ -176,7 +176,7 @@ function Navbar() {
   const y = useTransform(scrollYProgress, [0, 0.3], [0, -60]);
   const opacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
 
-  const backgroundImage = publicAsset('profile/power-hall.jpg');
+  const backgroundImage = publicAsset('optimized/power-hall.webp');
 
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-black">
@@ -187,6 +187,9 @@ function Navbar() {
           src={backgroundImage}
           alt="Industrial power generation hall with rows of generators"
           className="absolute inset-0 w-full h-full object-cover scale-105"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
         />
         
         <div
@@ -305,9 +308,11 @@ function AboutSection() {
           >
             <div className="relative rounded-2xl overflow-hidden">
               <img
-                src={publicAsset('lpi-engineering-team.png')}
+                src={publicAsset('optimized/engineering-team.webp')}
                 alt="LPI engineer working on power control systems"
                 className="w-full h-[500px] object-cover"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             
@@ -402,28 +407,28 @@ function ServicesSection() {
       icon: Zap,
       title: 'Power Generation',
       description: 'MW-level power plants from 0 to 100%. Land clearing, foundations, civil works, plant layout, electrical & mechanical design, billing systems, remote monitoring, and IoT solutions.',
-      image: publicAsset('pdf-assets/power-generation-replacement.png'),
+      image: publicAsset('optimized/power-generation.webp'),
       href: 'services.html#power-generation',
     },
     {
       icon: Sun,
       title: 'Solar Solutions',
       description: 'Industrial solar power systems and hybrid solar-diesel power plants. Sustainable energy solutions for communities and industries across Myanmar.',
-      image: publicAsset('pdf-assets/solar-solutions-replacement.png'),
+      image: publicAsset('optimized/solar-solutions.webp'),
       href: 'services.html#solar',
     },
     {
       icon: Ship,
       title: 'Marine Engineering',
       description: 'Build & customize outboards, supply engines, provide services & spare parts for Mercury, Mercruiser & Yamaha marine engines.',
-      image: publicAsset('pdf-assets/marine-engineering-replacement.png'),
+      image: publicAsset('optimized/marine-engineering.webp'),
       href: 'services.html#marine',
     },
     {
       icon: CircuitBoard,
       title: 'Control Solutions',
       description: 'SCADA/HMI centralized control systems, customized logic, remote monitoring via secure cloud. Complex hybrid power with multiple sources and mission-critical redundancy.',
-      image: publicAsset('pdf-assets/control-solutions-replacement.png'),
+      image: publicAsset('optimized/control-solutions.webp'),
       href: 'services.html#controls',
     },
   ];
@@ -473,6 +478,8 @@ function ServicesSection() {
                   src={service.image}
                   alt={service.title}
                   className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="home-service-shade" aria-hidden="true" />
@@ -624,6 +631,7 @@ function PartnersSection() {
                       src={partner.logo}
                       alt={copy === 0 ? `${partner.name} logo` : ''}
                       loading="lazy"
+                      decoding="async"
                       className="max-h-14 max-w-[85%] object-contain"
                     />
                   </div>
@@ -691,6 +699,7 @@ function TeamSection() {
                   src={member.photo}
                   alt={member.name}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -716,56 +725,6 @@ function TeamSection() {
             Meet the full team
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-// Clients Section
-function ClientsSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  const clients = [
-    'Nestle Myanmar', 'Novotel Yangon Max', 'Golden Empire Hotel',
-    'Ace Cook Myanmar', 'ILBC International School', 'MOEP',
-    'Shwe Li Hydro Power', 'Mandalay Airport', 'DCA'
-  ];
-
-  return (
-    <section className="py-20 relative" ref={ref}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          variants={fadeInUp}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          className="text-center mb-12"
-        >
-          <h3 className="text-2xl font-bold text-white mb-4" style={{ fontFamily: 'var(--font-heading)' }}>
-            Trusted by <span className="text-brand">Industry Leaders</span>
-          </h3>
-          <p className="text-gray-400">We work with customers who prioritize quality and excellence</p>
-        </motion.div>
-
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          className="flex flex-wrap justify-center gap-4"
-        >
-          {clients.map((client, i) => (
-            <motion.div
-              key={i}
-              variants={scaleIn}
-              className="glass rounded-xl px-6 py-3 card-hover"
-            >
-              <div className="flex items-center gap-2">
-                <Star size={14} className="text-brand" />
-                <span className="text-sm font-medium text-gray-300">{client}</span>
-              </div>
-            </motion.div>
-          ))}
         </motion.div>
       </div>
     </section>
@@ -1002,7 +961,6 @@ export default function App() {
       <ProductCategoriesSection />
       <PartnersSection />
       <TeamSection />
-      <ClientsSection />
       <ContactSection />
       <SiteFooter current="home" />
     </div>

@@ -159,7 +159,7 @@ function ServicesHero() {
             transition={{ duration: 0.8, delay: titleDelay + 0.7 }}
           >
             <span className="tp-hero-avatars" aria-hidden="true">
-              <img src={asset("profile/power-hall.jpg")} alt="" />
+              <img src={asset("optimized/power-hall.webp")} alt="" />
               <img src={asset("profile/solar-farm.jpg")} alt="" />
               <img src={asset("profile/control-room-hall.jpg")} alt="" />
             </span>
@@ -202,7 +202,7 @@ function ServicesHero() {
               transition={{ duration: 0.95, ease: easeOut, delay: 0.42 }}
             >
               <img
-                src={asset("profile/power-hall.jpg")}
+                src={asset("optimized/power-hall.webp")}
                 alt="A row of large generators inside a power plant hall"
               />
               <span className="tp-hero-card-shade" aria-hidden="true" />
