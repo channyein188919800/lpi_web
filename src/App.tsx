@@ -1,8 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, useInView, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+
+import { Link, useLocation } from 'react-router-dom';
+import { SiteFooter, SiteHeader } from './SiteChrome';
 import { 
   Zap, Sun, Ship, Settings, Phone, Mail, MapPin, 
-  ChevronDown, Menu, X, ArrowRight, Award, 
+  ChevronDown, Menu, X, ArrowRight, ArrowUpRight, Award, 
   Package, Forklift, Wrench, Shield, Globe, Clock,
   Battery, CircuitBoard, Power, Building2, Star
 } from 'lucide-react';
@@ -72,10 +75,10 @@ function Navbar() {
 
   const navLinks = [
     { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Services', href: '#services' },
-    { name: 'Products', href: '#products' },
-    { name: 'Team', href: '#team' },
+    { name: 'About', href: 'about.html' },
+    { name: 'Services', href: 'services.html' },
+    { name: 'Projects', href: 'projects.html' },
+    { name: 'Team', href: 'team.html' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -166,120 +169,116 @@ function Navbar() {
   );
 }
 
-// Hero Section
-function HeroSection() {
+
+ function HeroSection() {
+  // Subtle parallax effect on scroll
   const { scrollYProgress } = useScroll();
-  const y = useTransform(scrollYProgress, [0, 0.3], [0, -100]);
+  const y = useTransform(scrollYProgress, [0, 0.3], [0, -60]);
   const opacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
 
-   // Background images array
-  const heroImages = [
-    "https://image.qwenlm.ai/generated-images/de53d07a-b09a-42db-bcea-dffe6f8df24e/_result.png",
-    "https://image.qwenlm.ai/generated-images/eeb85814-0a98-4312-a4da-998aabb44ffc/_result.png",
-    "https://image.qwenlm.ai/generated-images/f8b60b34-6ed0-446f-b962-5241d07301d0/_result.png"
-  ];
-
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-
-  // Auto-cycle images every 1 second
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % heroImages.length);
-    }, 3000); // Change every 3 seconds
-
-    return () => clearInterval(interval);
-  }, [heroImages.length]);
+  const backgroundImage = publicAsset('profile/power-hall.jpg');
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Background Image */}
+    <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-black">
+      
+      {/* Background Image Layer */}
       <div className="absolute inset-0">
-       {heroImages.map((image, index) => (
-          <img
-            key={index}
-            src={image}
-            alt={`Power Generation ${index + 1}`}
-            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
-              index === currentImageIndex ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-        ))}
-        <div className="hero-overlay absolute inset-0" />
+        <img
+          src={backgroundImage}
+          alt="Industrial power generation hall with rows of generators"
+          className="absolute inset-0 w-full h-full object-cover scale-105"
+        />
+        
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(3, 23, 15, 0.95) 0%, rgba(6, 38, 23, 0.78) 52%, rgba(6, 38, 23, 0.42) 100%)',
+          }}
+        />
+        <div className="absolute inset-0 bg-black/20" />
       </div>
 
-      {/* Content */}
-      <motion.div style={{ y, opacity }} className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24 w-full">
+      {/* Content Layer */}
+      <motion.div 
+        style={{ y, opacity }} 
+        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24 w-full"
+      >
         <div className="max-w-3xl">
+          
+          {/* Badge */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="flex items-center gap-3 mb-8"
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium text-white tracking-wider uppercase mb-8"
           >
-            <span className="liquid-glass inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-white tracking-wider uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
-              Powering Myanmar's Future
-            </span>
+            <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
+            Powering Myanmar's Future
           </motion.div>
 
+          {/* Main Heading */}
           <motion.h1
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.35 }}
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[0.95] mb-6 text-white"
-            style={{ fontFamily: 'var(--font-heading)', letterSpacing: '-0.02em' }}
+            transition={{ duration: 0.8, delay: 0.35 }}
+            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[0.95] mb-6 text-white drop-shadow-lg"
+            style={{ fontFamily: 'var(--font-heading, ui-sans-serif, system-ui)', letterSpacing: '-0.02em' }}
           >
             Linear Power
             <br />
-            <span className="gradient-text">International</span>
+            <span className="text-brand">International</span>
           </motion.h1>
 
+          {/* Subheading */}
           <motion.p
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.55 }}
-            className="text-base sm:text-lg text-secondary max-w-xl mb-10 leading-relaxed"
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="text-base sm:text-lg md:text-xl text-gray-300 max-w-xl mb-10 leading-relaxed"
           >
-            National-level power plants, heavy-industry equipment, and turn-key solutions
+            National-level power plants, heavy-industry equipment, and turn-key solutions 
             for power generation, solar energy, and marine engineering.
           </motion.p>
 
+          {/* CTA Buttons */}
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.75 }}
+            transition={{ duration: 0.8, delay: 0.65 }}
             className="flex flex-col sm:flex-row gap-4"
           >
             <a
-              href="#services"
-              className="btn-primary px-8 py-4 rounded-full text-base font-semibold text-white flex items-center justify-center gap-2"
+              href="services.html"
+              className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-brand hover:bg-brand-light text-brand-deep font-semibold transition-all duration-300 shadow-lg shadow-brand/20 hover:shadow-brand/40"
             >
-              Explore Services <ArrowRight size={18} />
+              Explore Services 
+              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </a>
             <a
-                href="#products"
-              className="btn-glass px-8 py-4 rounded-full text-base font-semibold text-white flex items-center justify-center gap-2"
+              href="#products"
+              className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-semibold transition-all duration-300"
             >
-                View Products
+              View Products
             </a>
           </motion.div>
         </div>
       </motion.div>
 
-      {/* Scroll indicator */}
+      {/* Scroll Indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.4 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        transition={{ delay: 1.2, duration: 0.8 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
       >
         <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="flex flex-col items-center gap-2"
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          className="flex flex-col items-center gap-2 cursor-pointer"
         >
-          <span className="text-xs text-ink/60 tracking-widest">SCROLL</span>
-          <ChevronDown size={20} className="text-ink/70" />
+          <span className="text-[10px] text-white/60 tracking-[0.2em] uppercase">Scroll</span>
+          <ChevronDown size={20} className="text-white/60" />
         </motion.div>
       </motion.div>
     </section>
@@ -346,7 +345,7 @@ function AboutSection() {
 
             <motion.h2 variants={fadeInUp} className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: 'var(--font-heading)' }}>
               Engineering Excellence in
-              <span className="gradient-text"> Power Solutions</span>
+              <span className="text-brand"> Power Solutions</span>
             </motion.h2>
 
             <motion.p variants={fadeInUp} className="text-gray-300 text-lg leading-relaxed mb-6">
@@ -381,7 +380,7 @@ function AboutSection() {
 
             <motion.a
               variants={fadeInUp}
-              href="#contact"
+              href="about.html"
               className="btn-primary inline-flex items-center gap-2 px-8 py-4 rounded-full text-base font-semibold text-white"
             >
               Learn More <ArrowRight size={18} />
@@ -404,28 +403,28 @@ function ServicesSection() {
       title: 'Power Generation',
       description: 'MW-level power plants from 0 to 100%. Land clearing, foundations, civil works, plant layout, electrical & mechanical design, billing systems, remote monitoring, and IoT solutions.',
       image: publicAsset('pdf-assets/power-generation-replacement.png'),
-      color: 'from-brand to-brand-dark',
+      href: 'services.html#power-generation',
     },
     {
       icon: Sun,
       title: 'Solar Solutions',
       description: 'Industrial solar power systems and hybrid solar-diesel power plants. Sustainable energy solutions for communities and industries across Myanmar.',
       image: publicAsset('pdf-assets/solar-solutions-replacement.png'),
-      color: 'from-gray-500 to-gray-700',
+      href: 'services.html#solar',
     },
     {
       icon: Ship,
       title: 'Marine Engineering',
       description: 'Build & customize outboards, supply engines, provide services & spare parts for Mercury, Mercruiser & Yamaha marine engines.',
       image: publicAsset('pdf-assets/marine-engineering-replacement.png'),
-      color: 'from-brand-dark to-brand-deep',
+      href: 'services.html#marine',
     },
     {
       icon: CircuitBoard,
       title: 'Control Solutions',
       description: 'SCADA/HMI centralized control systems, customized logic, remote monitoring via secure cloud. Complex hybrid power with multiple sources and mission-critical redundancy.',
       image: publicAsset('pdf-assets/control-solutions-replacement.png'),
-      color: 'from-gray-600 to-gray-800',
+      href: 'services.html#controls',
     },
   ];
 
@@ -448,7 +447,7 @@ function ServicesSection() {
             <div className="h-px w-8 bg-brand" />
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: 'var(--font-heading)' }}>
-            Our <span className="gradient-text">Services</span>
+            Our <span className="text-brand">Services</span>
           </h2>
           <p className="text-gray-400 text-lg">
             Every new year brings new technologies & we carefully supply solutions to our customers 
@@ -467,38 +466,36 @@ function ServicesSection() {
             <motion.div
               key={i}
               variants={scaleIn}
-              className="card-hover group relative rounded-2xl overflow-hidden glass"
+              className="card-hover home-service-card group relative"
             >
-              {/* Image */}
-              <div className="relative h-56 overflow-hidden">
+              <div className="home-service-image">
                 <img
                   src={service.image}
                   alt={service.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  className="w-full h-full object-cover"
                 />
-                
-                {/* Icon badge */}
-                <div className={`absolute top-4 right-4 w-14 h-14 rounded-xl bg-gradient-to-br ${service.color} flex items-center justify-center shadow-lg`}>
-                  <service.icon className="w-7 h-7 text-white" />
-                </div>
+              </div>
+              <div className="home-service-shade" aria-hidden="true" />
+
+              <div className="home-service-top">
+                <span className="home-service-index">0{i + 1}</span>
+                <span className="home-service-icon">
+                  <service.icon size={21} aria-hidden="true" />
+                </span>
               </div>
 
-              {/* Content */}
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-white mb-3 group-hover:text-brand transition-colors">
+              <div className="home-service-content">
+                <h3>
                   {service.title}
                 </h3>
-                <p className="text-gray-400 text-sm leading-relaxed mb-4">
+                <p>
                   {service.description}
                 </p>
-                <a href="#contact" className="inline-flex items-center gap-2 text-brand text-sm font-medium group/link">
+                <a href={service.href} className="home-service-link group/link">
                   Learn More
                   <ArrowRight size={14} className="transition-transform group-hover/link:translate-x-1" />
                 </a>
               </div>
-
-              {/* Hover glow effect */}
-              <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-5 transition-opacity duration-500`} />
             </motion.div>
           ))}
         </motion.div>
@@ -513,11 +510,11 @@ function ProductCategoriesSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const categories = [
-    { title: 'Generator', icon: Zap },
-    { title: 'Outboard', icon: Ship },
-    { title: 'Forklift', icon: Forklift },
-    { title: 'Controller', icon: CircuitBoard },
-    { title: 'Solar', icon: Sun },
+    { title: 'Generator', slug: 'generator', icon: Zap },
+    { title: 'Outboard', slug: 'outboard', icon: Ship },
+    { title: 'Forklift', slug: 'forklift', icon: Forklift },
+    { title: 'Controller', slug: 'controller', icon: CircuitBoard },
+    { title: 'Solar', slug: 'solar', icon: Sun },
   ];
 
   return (
@@ -538,7 +535,7 @@ function ProductCategoriesSection() {
             <div className="h-px w-8 bg-brand" />
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: 'var(--font-heading)' }}>
-            Featured <span className="gradient-text">Products</span>
+            Featured <span className="text-brand">Products</span>
           </h2>
           <p className="text-gray-400 text-lg">
             Explore our product categories, from power generation and marine engines to material handling, controls, and solar solutions.
@@ -556,14 +553,19 @@ function ProductCategoriesSection() {
             <motion.div
               key={i}
               variants={scaleIn}
-              className="card-hover group glass rounded-2xl min-h-48 p-6 flex flex-col items-center justify-center text-center"
+              className="card-hover home-product-category-card group rounded-2xl min-h-48 p-6 flex flex-col items-center justify-center text-center"
             >
-              <div className="w-16 h-16 mb-5 rounded-2xl bg-brand/10 border border-brand/15 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                <category.icon aria-hidden="true" size={32} strokeWidth={1.8} className="text-brand" />
-              </div>
-              <h3 className="text-lg font-bold text-white group-hover:text-brand transition-colors">
-                {category.title}
-              </h3>
+              <Link
+                to={`/products/${category.slug}`}
+                className="flex h-full w-full flex-col items-center justify-center"
+              >
+                <div className="home-product-category-icon w-16 h-16 mb-5 rounded-2xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                  <category.icon aria-hidden="true" size={32} strokeWidth={1.8} className="text-brand" />
+                </div>
+                <h3 className="text-lg font-bold transition-colors">
+                  {category.title}
+                </h3>
+              </Link>
             </motion.div>
           ))}
         </motion.div>
@@ -581,11 +583,11 @@ function PartnersSection() {
     { name: 'Mitsubishi Heavy Industries', logo: publicAsset('partners/mitsubishi.png') },
     { name: 'Pramac', logo: publicAsset('partners/pramac.svg') },
     { name: 'Mercury Marine', logo: publicAsset('partners/mercury-marine.jpg') },
-    { name: 'Mercruiser', logo: publicAsset('partners/mercruiser.png') },
     { name: 'Yamaha Marine', logo: publicAsset('partners/yamaha.svg') },
     { name: 'Siemens', logo: publicAsset('partners/siemens.svg') },
     { name: 'Cummins', logo: publicAsset('partners/cummins.svg') },
     { name: 'Maximal', logo: publicAsset('partners/maximal.svg') },
+    { name: 'ComAp', logo: publicAsset('partners/comap.png') },
   ];
 
   return (
@@ -600,7 +602,7 @@ function PartnersSection() {
           className="text-center mb-12"
         >
           <h3 className="text-2xl font-bold text-white mb-4" style={{ fontFamily: 'var(--font-heading)' }}>
-            Our <span className="gradient-text">Partners</span>
+            Our <span className="text-brand">Partners</span>
           </h3>
           <p className="text-gray-400">Authorized distributor for world-leading brands</p>
         </motion.div>
@@ -664,11 +666,10 @@ function TeamSection() {
             <div className="h-px w-8 bg-brand" />
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: 'var(--font-heading)' }}>
-            Meet Our <span className="gradient-text">Leadership</span>
+            Meet Our <span className="text-brand">Leadership</span>
           </h2>
           <p className="text-gray-400 text-lg">
-            Our team comprises BEs, MEs, MBAs, and locally & internationally certified technicians 
-            dedicated to delivering world-class engineering solutions.
+            LEAD BY MISSION DRIVEN PROFESSIONALS WITH DECADES OF EXPERIENCE IN POWER GENERATION, MARINE ENGINEERING, AND INDUSTRIAL SOLUTIONS.
           </p>
         </motion.div>
 
@@ -701,6 +702,21 @@ function TeamSection() {
             </motion.div>
           ))}
         </motion.div>
+
+        <motion.div
+          variants={fadeInUp}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+          className="mt-12 text-center"
+        >
+          <a
+            href="team.html"
+            className="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-6 py-3 text-sm font-semibold text-brand transition-all duration-300 hover:border-brand hover:bg-brand hover:text-[#ffffff]"
+          >
+            Meet the full team
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </motion.div>
       </div>
     </section>
   );
@@ -727,7 +743,7 @@ function ClientsSection() {
           className="text-center mb-12"
         >
           <h3 className="text-2xl font-bold text-white mb-4" style={{ fontFamily: 'var(--font-heading)' }}>
-            Trusted by <span className="gradient-text">Industry Leaders</span>
+            Trusted by <span className="text-brand">Industry Leaders</span>
           </h3>
           <p className="text-gray-400">We work with customers who prioritize quality and excellence</p>
         </motion.div>
@@ -758,154 +774,102 @@ function ClientsSection() {
 
 // Contact Section
 function ContactSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   return (
-    <section id="contact" className="py-24 relative overflow-hidden" ref={ref}>
-      <div className="absolute inset-0 bg-gradient-to-b from-dark-light via-dark to-dark" />
-      <div className="absolute inset-0 particles-bg opacity-20" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
+    <section id="contact" className="tp-cta-section home-contact-section">
+      <div className="tp-container">
         <motion.div
-          variants={fadeInUp}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="tp-cta home-contact-panel"
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="h-px w-8 bg-brand" />
-            <span className="text-brand font-medium tracking-wider uppercase text-sm">Get In Touch</span>
-            <div className="h-px w-8 bg-brand" />
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: 'var(--font-heading)' }}>
-            Contact <span className="gradient-text">Us</span>
-          </h2>
-          <p className="text-gray-400 text-lg">
-            Ready to power your project? Reach out to us for a consultation.
-          </p>
-        </motion.div>
+          <div className="tp-cta-glow" aria-hidden="true" />
+          <div className="tp-cta-rings" aria-hidden="true" />
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Info */}
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            className="space-y-6"
-          >
-            <motion.div variants={fadeInUp} className="glass rounded-2xl p-6 card-hover">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center flex-shrink-0">
-                  <MapPin className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h4 className="text-white font-semibold mb-1">Main Office</h4>
-                  <p className="text-gray-400 text-sm">
-                    No 12, 2nd Street, Kan Kaw Yeik Thar 2,<br />
-                    Zay Kabar Housing Complex, Mingalardon Garden City,<br />
-                    Mingalardon Tsp, Yangon, Myanmar
-                  </p>
-                </div>
+          <div className="tp-cta-copy">
+            <span className="tp-eyebrow tp-eyebrow--lime">Get in touch</span>
+            <h2>
+              Have a project in mind?
+              <br />
+              <em>Let’s power it.</em>
+            </h2>
+            <p>
+              Tell us about your requirements. Our team can help with power
+              generation, solar, marine engineering, and control systems.
+            </p>
+            <div className="home-contact-details">
+              <a href="tel:+95973030073">
+                <Phone size={18} aria-hidden="true" />
+                <span>
+                  <small>Call our team</small>
+                  +959 730 300 73
+                </span>
+              </a>
+              <a href="tel:+959260644063">
+                <Phone size={18} aria-hidden="true" />
+                <span>
+                  <small>Call our team</small>
+                  +959 260 644 063
+                </span>
+              </a>
+              <a href="mailto:info@lpimyanmar.com">
+                <Mail size={18} aria-hidden="true" />
+                <span>
+                  <small>Email us</small>
+                  info@lpimyanmar.com
+                </span>
+              </a>
+              <div>
+                <MapPin size={18} aria-hidden="true" />
+                <span>
+                  <small>Visit our office</small>
+                  Mingalardon Garden City, Yangon, Myanmar
+                </span>
               </div>
-            </motion.div>
-
-            <motion.div variants={fadeInUp} className="glass rounded-2xl p-6 card-hover">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-gray-500 to-gray-700 flex items-center justify-center flex-shrink-0">
-                  <Phone className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h4 className="text-white font-semibold mb-1">Phone</h4>
-                  <p className="text-gray-400 text-sm">
-                    +959 730 300 73<br />
-                    +959 260 644 063
-                  </p>
-                </div>
+              <div className="home-contact-branches">
+                <Building2 size={18} aria-hidden="true" />
+                <span>
+                  <small>Branch offices</small>
+                  Mandalay: 09 444 043 793 · Myeik: 09 769 754 262
+                </span>
               </div>
-            </motion.div>
-
-            <motion.div variants={fadeInUp} className="glass rounded-2xl p-6 card-hover">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-gray-600 to-gray-800 flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h4 className="text-white font-semibold mb-1">Email</h4>
-                  <p className="text-gray-400 text-sm">info@lpimyanmar.com</p>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Branch offices */}
-            <motion.div variants={fadeInUp} className="grid grid-cols-2 gap-4">
-              <div className="glass rounded-xl p-4 text-center">
-                <Building2 size={24} className="text-brand mx-auto mb-2" />
-                <h5 className="text-white font-semibold text-sm">Mandalay Branch</h5>
-                <p className="text-gray-500 text-xs mt-1">09 444 043 793</p>
-              </div>
-              <div className="glass rounded-xl p-4 text-center">
-                <Building2 size={24} className="text-white mx-auto mb-2" />
-                <h5 className="text-white font-semibold text-sm">Myeik Branch</h5>
-                <p className="text-gray-500 text-xs mt-1">09 769 754 262</p>
-              </div>
-            </motion.div>
-          </motion.div>
-
-          {/* Contact Form */}
-          <motion.div
-            variants={fadeInRight}
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-          >
-            <div className="glass rounded-2xl p-8">
-              <h3 className="text-xl font-bold text-white mb-6">Send us a message</h3>
-              <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-sm text-gray-400 mb-1 block">Full Name</label>
-                    <input
-                      type="text"
-                      className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-ink placeholder-gray-500 focus:border-brand/50 focus:outline-none focus:ring-1 focus:ring-brand/50 transition-all"
-                      placeholder="Your name"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-sm text-gray-400 mb-1 block">Email</label>
-                    <input
-                      type="email"
-                      className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-ink placeholder-gray-500 focus:border-brand/50 focus:outline-none focus:ring-1 focus:ring-brand/50 transition-all"
-                      placeholder="your@email.com"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label className="text-sm text-gray-400 mb-1 block">Subject</label>
-                  <input
-                    type="text"
-                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-ink placeholder-gray-500 focus:border-brand/50 focus:outline-none focus:ring-1 focus:ring-brand/50 transition-all"
-                    placeholder="How can we help?"
-                  />
-                </div>
-                <div>
-                  <label className="text-sm text-gray-400 mb-1 block">Message</label>
-                  <textarea
-                    rows={4}
-                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-ink placeholder-gray-500 focus:border-brand/50 focus:outline-none focus:ring-1 focus:ring-brand/50 transition-all resize-none"
-                    placeholder="Tell us about your project..."
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="btn-primary w-full px-8 py-4 rounded-xl text-base font-semibold text-white"
-                >
-                  Send Message
-                </button>
-              </form>
             </div>
-          </motion.div>
-        </div>
+          </div>
+
+          <form
+            className="home-contact-form"
+            onSubmit={(event) => event.preventDefault()}
+          >
+            <h3>Send us a message</h3>
+            <div className="home-contact-form-row">
+              <label>
+                Full name
+                <input type="text" name="name" placeholder="Your name" />
+              </label>
+              <label>
+                Email
+                <input type="email" name="email" placeholder="you@example.com" />
+              </label>
+            </div>
+            <label>
+              Subject
+              <input type="text" name="subject" placeholder="How can we help?" />
+            </label>
+            <label>
+              Message
+              <textarea
+                name="message"
+                rows={4}
+                placeholder="Tell us about your project..."
+              />
+            </label>
+            <button type="submit" className="tp-btn tp-btn--lime home-contact-submit">
+              Send message
+              <ArrowRight size={17} aria-hidden="true" />
+            </button>
+          </form>
+        </motion.div>
       </div>
     </section>
   );
@@ -959,10 +923,17 @@ function Footer() {
           <div>
             <h4 className="text-white font-semibold mb-4">Services</h4>
             <ul className="space-y-3">
-              {['Power Generation', 'Solar Solutions', 'Marine Engineering', 'Control Systems', 'Industrial Equipment'].map((service) => (
-                <li key={service}>
-                  <a href="#services" className="text-gray-400 text-sm hover:text-brand transition-colors">
-                    {service}
+              {[
+                { name: 'Power Generation', href: 'services.html#power-generation' },
+                { name: 'Solar & Hybrid', href: 'services.html#solar' },
+                { name: 'Marine Engineering', href: 'services.html#marine' },
+                { name: 'Control Systems', href: 'services.html#controls' },
+                { name: 'Service & Maintenance', href: 'services.html#service' },
+                { name: 'Trading & Equipment', href: 'services.html#trading' },
+              ].map((service) => (
+                <li key={service.name}>
+                  <a href={service.href} className="text-gray-400 text-sm hover:text-brand transition-colors">
+                    {service.name}
                   </a>
                 </li>
               ))}
@@ -974,9 +945,11 @@ function Footer() {
             <h4 className="text-white font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-3">
               {[
-                { name: 'About Us', href: '#about' },
+                { name: 'About Us', href: 'about.html' },
+                { name: 'Services', href: 'services.html' },
+                { name: 'Success Projects', href: 'projects.html' },
                 { name: 'Products', href: '#products' },
-                { name: 'Our Team', href: '#team' },
+                { name: 'Our Team', href: 'team.html' },
                 { name: 'Contact', href: '#contact' },
                 { name: 'Company Profile (PDF)', href: 'https://www.lpimyanmar.com/Company%20Profile%202023%20final.pdf' },
               ].map((link) => (
@@ -1009,9 +982,20 @@ function Footer() {
 
 // Main App
 export default function App() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const sectionId = pathname.slice(1);
+    if (!sectionId) return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname]);
+
   return (
-    <div className="bg-dark text-ink overflow-x-hidden">
-      <Navbar />
+    <div className="tp-page home-page overflow-x-hidden">
+      <SiteHeader current="home" />
       <HeroSection />
       <AboutSection />
       <ServicesSection />
@@ -1020,7 +1004,7 @@ export default function App() {
       <TeamSection />
       <ClientsSection />
       <ContactSection />
-      <Footer />
+      <SiteFooter current="home" />
     </div>
   );
 }

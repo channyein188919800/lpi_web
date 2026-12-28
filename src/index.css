@@ -99,6 +99,18 @@
     0 8px 32px rgba(23, 33, 26, 0.07);
 }
 
+.purpose-card {
+  border-color: var(--color-brand);
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.purpose-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 136, 55, 0.16);
+}
+
 .glass-dark {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(24px) saturate(180%);
@@ -117,20 +129,6 @@
   box-shadow:
     inset 0 1px 1px 0 rgba(255, 255, 255, 0.9),
     0 12px 40px rgba(23, 33, 26, 0.10);
-}
-
-.gradient-text {
-  background: linear-gradient(135deg, #17211a 0%, #008837 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.gradient-text-blue {
-  background: linear-gradient(135deg, #17211a, #008837, #17211a);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 /* Card hover effects */
@@ -175,6 +173,68 @@
 /* Hero overlay */
 .hero-overlay {
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.16) 48%, transparent 100%);
+}
+
+.about-page-hero-title {
+  color: #ffffff;
+}
+
+.about-page-hero-copy {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.about-photo-frame {
+  width: 100%;
+  clip-path: polygon(
+    18.75% 16%,
+    98.75% 16%,
+    98.75% 72%,
+    87.5% 90.4%,
+    18.75% 90.4%,
+    18.75% 78%,
+    18.75% 34.8%
+  );
+}
+
+.about-photo-frame img {
+  display: block;
+}
+
+.about-photo-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  filter: drop-shadow(0 0 4px rgba(25, 164, 77, 0.35));
+}
+
+.about-photo-outline-base,
+.about-photo-outline-light {
+  fill: none;
+  stroke-linejoin: miter;
+  stroke-linecap: round;
+}
+
+.about-photo-outline-base {
+  stroke: rgba(23, 33, 26, 0.75);
+  stroke-width: 1.5;
+}
+
+.about-photo-outline-light {
+  stroke: #19a44d;
+  stroke-width: 7;
+  stroke-dasharray: 150 2050;
+  stroke-dashoffset: 0;
+  animation: photo-border-light 4s linear infinite;
+  filter: drop-shadow(0 0 7px rgba(25, 164, 77, 0.95));
+}
+
+@keyframes photo-border-light {
+  to {
+    stroke-dashoffset: -2200;
+  }
 }
 
 /* Particle effect background */
