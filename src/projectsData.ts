@@ -52,7 +52,7 @@ export const projects: Project[] = [
       "Ten 2MW gas engines synchronized and distributing power to the Dawei region.",
     description: [
       "A milestone plant in Dawei Region, where ten 2MW gas engines were synchronized and put into distribution service for the local region.",
-      "The project reflects LPI’s capability in gas power — bringing engines, controls, synchronisation and site delivery together as one system.",
+      "The project reflects LPI’s capability in gas power , bringing engines, controls, synchronisation and site delivery together as one system.",
     ],
     specs: [
       { label: "Engines", value: "10 × 2MW gas engines" },
@@ -133,7 +133,7 @@ export const projects: Project[] = [
     summary:
       "Twenty-nine diesel generators synchronized and stepped up from 0.4kV to 11kV to supply Myeik City.",
     description: [
-      "A 12MW diesel power plant for Myeik City, bringing together 29 diesel generators — including 500kVA PRAMAC and 500kVA Genpower units.",
+      "A 12MW diesel power plant for Myeik City, bringing together 29 diesel generators , including 500kVA PRAMAC and 500kVA Genpower units.",
       "The generators were synchronized and stepped up from 0.4kV to an 11kV line using automatic control systems and switchgear, as a turn-key project.",
     ],
     specs: [
@@ -394,7 +394,7 @@ export const projects: Project[] = [
   },
   {
     id: "star-city-phase-2",
-    title: "Star City Centralised Project — Phase 2",
+    title: "Star City Centralised Project , Phase 2",
     sector: "commercial",
     location: "Yangon",
     customer: "Yoma Land",
@@ -425,7 +425,7 @@ export const projects: Project[] = [
   },
   {
     id: "pun-hlaing-phase-1",
-    title: "Pun Hlaing Project — Phase 1",
+    title: "Pun Hlaing Project , Phase 1",
     sector: "commercial",
     location: "Yangon",
     customer: "Yoma Land",
@@ -467,7 +467,7 @@ export const projects: Project[] = [
     summary:
       "Three 1000kVA and five 500kVA PRAMAC (MTU/Volvo) generators with synchronisation, soundproof rooms, exhaust and fuel systems.",
     description: [
-      "For EPCM Myanmar Co., Ltd. at Crystal Tower Residence, LPI delivered eight PRAMAC (MTU/Volvo) generators — three 1000kVA units and five 500kVA units.",
+      "For EPCM Myanmar Co., Ltd. at Crystal Tower Residence, LPI delivered eight PRAMAC (MTU/Volvo) generators , three 1000kVA units and five 500kVA units.",
       "The scope covered generator synchronisation, soundproofing room installation, and exhaust and fuel systems.",
     ],
     specs: [
@@ -576,9 +576,9 @@ export const projects: Project[] = [
     metric: "2 units",
     metricLabel: "500 kVA + 100 kVA",
     summary:
-      "Two PRAMAC (Volvo) generators — 500kVA and 100kVA — for the Department of Civil Aviation’s Air Traffic Control Centre.",
+      "Two PRAMAC (Volvo) generators , 500kVA and 100kVA , for the Department of Civil Aviation’s Air Traffic Control Centre.",
     description: [
-      "For the Department of Civil Aviation’s Air Traffic Control Centre, LPI supplied two PRAMAC (Volvo) generators — a 500kVA unit and a 100kVA unit.",
+      "For the Department of Civil Aviation’s Air Traffic Control Centre, LPI supplied two PRAMAC (Volvo) generators , a 500kVA unit and a 100kVA unit.",
     ],
     specs: [
       { label: "Generators", value: "500kVA × 1 + 100kVA × 1" },

@@ -45,7 +45,7 @@ export function SiteHeader({ current = null }: { current?: NavKey | null }) {
   return (
     <header className={`tp-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="tp-container tp-header-inner">
-        <a href="./#home" className="tp-brand" aria-label="Linear Power International — home">
+        <a href="./#home" className="tp-brand" aria-label="Linear Power International , home">
           <img src={asset("company-logo.png")} alt="" className="tp-brand-logo" />
           <span className="tp-brand-text">
             <strong>LINEAR POWER</strong>
@@ -157,7 +157,7 @@ export function SiteFooter({ current = null }: { current?: NavKey | null }) {
       <div className="tp-container">
         <div className="tp-footer-grid">
           <div className="tp-footer-brand">
-            <a href="./#home" className="tp-brand tp-brand--footer" aria-label="Linear Power International — home">
+            <a href="./#home" className="tp-brand tp-brand--footer" aria-label="Linear Power International , home">
               <img src={asset("company-logo.png")} alt="" className="tp-brand-logo" />
               <span className="tp-brand-text">
                 <strong>LINEAR POWER</strong>
@@ -166,7 +166,7 @@ export function SiteFooter({ current = null }: { current?: NavKey | null }) {
             </a>
             <p>
               Engineering practical power, solar, marine and control solutions for
-              Myanmar — backed by a team that stays with the work.
+              Myanmar , backed by a team that stays with the work.
             </p>
             <address>
               No 12, 2nd Street, Kan Kaw Yeik Thar 2, Zay Kabar Housing Complex,

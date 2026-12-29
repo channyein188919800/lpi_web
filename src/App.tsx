@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, useInView, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { SiteFooter, SiteHeader } from './SiteChrome';
 import { 
   Zap, Sun, Ship, Settings, Phone, Mail, MapPin, 
@@ -176,7 +176,7 @@ function Navbar() {
   const y = useTransform(scrollYProgress, [0, 0.3], [0, -60]);
   const opacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
 
-  const backgroundImage = publicAsset('optimized/power-hall.webp');
+  const backgroundImage = publicAsset('optimized/hero-generator-hall.webp');
 
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-black">
@@ -185,7 +185,7 @@ function Navbar() {
       <div className="absolute inset-0">
         <img
           src={backgroundImage}
-          alt="Industrial power generation hall with rows of generators"
+          alt="Industrial generator hall with Mitsubishi power equipment"
           className="absolute inset-0 w-full h-full object-cover scale-105"
           loading="eager"
           fetchPriority="high"
@@ -210,16 +210,7 @@ function Navbar() {
         <div className="max-w-3xl">
           
           {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium text-white tracking-wider uppercase mb-8"
-          >
-            <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
-            Powering Myanmar's Future
-          </motion.div>
-
+         
           {/* Main Heading */}
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -253,16 +244,16 @@ function Navbar() {
           >
             <a
               href="services.html"
-              className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-brand hover:bg-brand-light text-brand-deep font-semibold transition-all duration-300 shadow-lg shadow-brand/20 hover:shadow-brand/40"
+              className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#008837] hover:bg-[#006d2c] text-white font-semibold transition-all duration-300 shadow-lg shadow-black/20 hover:shadow-black/30"
             >
               Explore Services 
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </a>
             <a
-              href="#products"
+              href="#contact"
               className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-semibold transition-all duration-300"
             >
-              View Products
+              Contact Us
             </a>
           </motion.div>
         </div>
@@ -320,15 +311,15 @@ function AboutSection() {
             <motion.div
               animate={{ y: [-5, 5, -5] }}
               transition={{ duration: 4, repeat: Infinity }}
-              className="absolute -bottom-6 -right-6 glass rounded-2xl p-6"
+              className="home-experience-badge absolute -bottom-6 -right-6 rounded-2xl p-6"
             >
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-full bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center">
                   <Award className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-white">15+</div>
-                  <div className="text-sm text-gray-400">Years Experience</div>
+                  <div className="home-experience-number text-2xl font-bold">15+</div>
+                  <div className="home-experience-label text-sm">Years Experience</div>
                 </div>
               </div>
             </motion.div>
@@ -503,76 +494,6 @@ function ServicesSection() {
                   <ArrowRight size={14} className="transition-transform group-hover/link:translate-x-1" />
                 </a>
               </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-// Product Categories Section
-function ProductCategoriesSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  const categories = [
-    { title: 'Generator', slug: 'generator', icon: Zap },
-    { title: 'Outboard', slug: 'outboard', icon: Ship },
-    { title: 'Forklift', slug: 'forklift', icon: Forklift },
-    { title: 'Controller', slug: 'controller', icon: CircuitBoard },
-    { title: 'Solar', slug: 'solar', icon: Sun },
-  ];
-
-  return (
-    <section id="products" className="py-24 relative overflow-hidden" ref={ref}>
-      <div className="absolute inset-0 bg-gradient-to-b from-dark via-dark-medium to-dark" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          variants={fadeInUp}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          className="text-center max-w-3xl mx-auto mb-16"
-        >
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="h-px w-8 bg-brand" />
-            <span className="text-brand font-medium tracking-wider uppercase text-sm">Product Categories</span>
-            <div className="h-px w-8 bg-brand" />
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: 'var(--font-heading)' }}>
-            Featured <span className="text-brand">Products</span>
-          </h2>
-          <p className="text-gray-400 text-lg">
-            Explore our product categories, from power generation and marine engines to material handling, controls, and solar solutions.
-          </p>
-        </motion.div>
-
-        {/* Product Categories Grid */}
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5"
-        >
-          {categories.map((category, i) => (
-            <motion.div
-              key={i}
-              variants={scaleIn}
-              className="card-hover home-product-category-card group rounded-2xl min-h-48 p-6 flex flex-col items-center justify-center text-center"
-            >
-              <Link
-                to={`/products/${category.slug}`}
-                className="flex h-full w-full flex-col items-center justify-center"
-              >
-                <div className="home-product-category-icon w-16 h-16 mb-5 rounded-2xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                  <category.icon aria-hidden="true" size={32} strokeWidth={1.8} className="text-brand" />
-                </div>
-                <h3 className="text-lg font-bold transition-colors">
-                  {category.title}
-                </h3>
-              </Link>
             </motion.div>
           ))}
         </motion.div>
@@ -958,7 +879,6 @@ export default function App() {
       <HeroSection />
       <AboutSection />
       <ServicesSection />
-      <ProductCategoriesSection />
       <PartnersSection />
       <TeamSection />
       <ContactSection />

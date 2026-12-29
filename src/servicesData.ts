@@ -78,7 +78,7 @@ export const services: Service[] = [
     name: "Power generation",
     kicker: "MW-level plants & generator systems",
     summary:
-      "From a single standby generator to an MW-level power plant, we engineer the whole system — civil works, plant layout, electrical and mechanical design, synchronisation, 11kV ATS and panel supply.",
+      "From a single standby generator to an MW-level power plant, we engineer the whole system , civil works, plant layout, electrical and mechanical design, synchronisation, 11kV ATS and panel supply.",
     scope: [
       "Gas & diesel power plants",
       "Generator synchronisation",
@@ -115,7 +115,7 @@ export const services: Service[] = [
     name: "Control & SCADA",
     kicker: "One view of every power source",
     summary:
-      "SCADA/HMI systems that bring generators, switchgear and multiple power sources under one view — with customised logic, centralised monitoring, protection and secure remote access.",
+      "SCADA/HMI systems that bring generators, switchgear and multiple power sources under one view , with customised logic, centralised monitoring, protection and secure remote access.",
     scope: [
       "SCADA / HMI systems",
       "Centralised control & monitoring",
@@ -151,7 +151,7 @@ export const services: Service[] = [
     name: "Service & maintenance",
     kicker: "Keeping critical power online",
     summary:
-      "A 36-person service department keeps equipment running with preventive maintenance, troubleshooting, fuel and exhaust systems, soundproofing and service contracts — backed by genuine spare parts.",
+      "A 36-person service department keeps equipment running with preventive maintenance, troubleshooting, fuel and exhaust systems, soundproofing and service contracts , backed by genuine spare parts.",
     scope: [
       "Preventive maintenance",
       "Repairs & troubleshooting",
@@ -169,7 +169,7 @@ export const services: Service[] = [
     name: "Trading & equipment",
     kicker: "The right equipment, matched to the job",
     summary:
-      "Equipment supply from global manufacturers, matched to the job — generators, marine engines, controllers, solar equipment and Maximal forklifts and warehouse equipment.",
+      "Equipment supply from global manufacturers, matched to the job , generators, marine engines, controllers, solar equipment and Maximal forklifts and warehouse equipment.",
     scope: [
       "Generators & power equipment",
       "Marine engines & parts",
@@ -191,7 +191,7 @@ export const processSteps: {
 }[] = [
   {
     title: "Listen & survey",
-    copy: "We start with the site, the load and the way you operate — so the solution fits the real requirement, not a catalogue.",
+    copy: "We start with the site, the load and the way you operate , so the solution fits the real requirement, not a catalogue.",
     icon: ClipboardList,
   },
   {

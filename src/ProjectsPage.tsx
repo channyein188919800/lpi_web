@@ -237,7 +237,7 @@ function ProjectsHero({
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, delay: baseDelay }}
           >
-            Since 2010 — Yangon, Myanmar
+            Since 2010 , Yangon, Myanmar
           </motion.span>
         </div>
 
@@ -289,7 +289,7 @@ function ProjectsHero({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: baseDelay + 0.35 }}
             >
-              Power plants, factories, residences and airports — a closer look at
+              Power plants, factories, residences and airports , a closer look at
               the systems we’ve engineered, installed and kept running across
               Myanmar.
             </motion.p>
@@ -480,7 +480,7 @@ function ProjectsIntro() {
             viewport={{ once: true, margin: "-80px" }}
           >
             <p className="tp-lead">
-              More than 120 projects since 2010 — from 2MW gas engines feeding the
+              More than 120 projects since 2010 , from 2MW gas engines feeding the
               grid to a 400kW village micro-grid and critical standby power for
               airports, factories and homes.
             </p>
@@ -488,7 +488,7 @@ function ProjectsIntro() {
               Every project starts with a specific problem: an unreliable grid
               connection, a plant that can’t stop, a community beyond the network.
               Here is a selection of 20 projects that show the range of what we
-              do — filter by sector, then open any project for the full scope and
+              do , filter by sector, then open any project for the full scope and
               specifications.
             </p>
           </motion.div>

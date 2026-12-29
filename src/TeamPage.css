@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Linear Power International — Meet the Team
+   Linear Power International , Meet the Team
    Scoped styles for TeamPage.tsx
    ========================================================================== */
 
@@ -69,6 +69,22 @@
   font-family: var(--tp-serif);
   font-style: italic;
   font-weight: 400;
+}
+
+.home-experience-badge {
+  border: 1px solid rgba(185, 242, 106, 0.26);
+  background: #062617;
+  box-shadow:
+    inset 0 1px 0 rgba(251, 250, 246, 0.08),
+    0 18px 38px rgba(3, 23, 15, 0.28);
+}
+
+.home-experience-number {
+  color: #b9f26a !important;
+}
+
+.home-experience-label {
+  color: rgba(251, 250, 246, 0.72) !important;
 }
 
 .home-service-card {
@@ -3764,4 +3780,298 @@
 
 .partner-marquee-track {
   animation: partner-marquee 28s linear infinite normal !important;
+}
+
+/* ==========================================================================
+   Team hero refresh , Services-style collage with two field photos
+   ========================================================================== */
+
+.tp-hero.tm-hero {
+  background:
+    radial-gradient(860px 620px at 12% 18%, rgba(0, 136, 55, 0.44), transparent 62%),
+    radial-gradient(720px 600px at 96% 88%, rgba(185, 242, 106, 0.1), transparent 62%),
+    linear-gradient(150deg, #072b1b 0%, #062617 48%, #03170f 100%);
+}
+
+.tm-hero .tp-hero-watermark {
+  font-size: clamp(8rem, 18vw, 17rem);
+}
+
+.tm-hero .tp-hero-title {
+  font-size: clamp(4.2rem, 7.6vw, 7.2rem);
+}
+
+.tm-hero .tp-title-mask--accent {
+  padding-right: 0.28em;
+}
+
+.tm-hero .tp-title-line--serif {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.tm-collage {
+  position: relative;
+  width: 100%;
+  height: 650px;
+}
+
+.tm-hero-card {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(251, 250, 246, 0.18);
+  background: #0c3322;
+  box-shadow: 0 34px 70px rgba(0, 0, 0, 0.34);
+}
+
+.tm-hero-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tm-hero-card--main {
+  top: 36px;
+  left: 2%;
+  z-index: 2;
+  width: 56%;
+  aspect-ratio: 3 / 4;
+  border-radius: 32px 32px 112px 32px;
+}
+
+.tm-hero-card--main img {
+  object-position: 50% 42%;
+}
+
+.tm-hero-card--side {
+  right: 0;
+  bottom: 74px;
+  z-index: 3;
+  width: 50%;
+  aspect-ratio: 4 / 3;
+  border-radius: 24px;
+}
+
+.tm-hero-card--side img {
+  object-position: 50% 50%;
+}
+
+.tp-orbit-badge.tm-orbit-badge {
+  top: 24px;
+  right: 9%;
+  left: auto;
+  width: 114px;
+  height: 114px;
+}
+
+.tm-chip--locations {
+  top: 168px;
+  right: 0;
+  bottom: auto;
+  left: auto;
+}
+
+.tm-chip--team {
+  bottom: 34px;
+  left: 0;
+}
+
+@media (hover: hover) {
+  .tm-hero-card:hover img {
+    transform: scale(1.035);
+  }
+}
+
+@media (max-width: 1120px) {
+  .tm-collage {
+    height: 600px;
+  }
+
+  .tm-hero-card--side {
+    bottom: 66px;
+  }
+
+  .tm-chip--locations {
+    top: 154px;
+    right: 0;
+    padding: 8px 11px;
+    font-size: 0.66rem;
+  }
+}
+
+@media (max-width: 980px) {
+  .tm-hero .tp-hero-title {
+    font-size: clamp(4.4rem, 12.4vw, 7rem);
+  }
+
+  .tm-collage {
+    height: 590px;
+  }
+
+  .tm-hero-card--main {
+    top: 28px;
+    left: 2%;
+    width: 56%;
+  }
+
+  .tm-hero-card--side {
+    bottom: 62px;
+    width: 50%;
+  }
+
+  .tp-orbit-badge.tm-orbit-badge {
+    top: 22px;
+    right: 8%;
+    width: 104px;
+    height: 104px;
+  }
+
+  .tm-chip--locations {
+    top: 146px;
+  }
+}
+
+@media (max-width: 720px) {
+  .tm-collage {
+    height: 530px;
+  }
+
+  .tm-hero-card--main {
+    top: 22px;
+    left: 0;
+    width: 58%;
+    border-radius: 26px 26px 86px 26px;
+  }
+
+  .tm-hero-card--side {
+    bottom: 56px;
+    width: 50%;
+    border-radius: 20px;
+  }
+
+  .tp-orbit-badge.tm-orbit-badge {
+    top: 16px;
+    right: 5%;
+    width: 88px;
+    height: 88px;
+  }
+
+  .tp-orbit-badge.tm-orbit-badge > svg:not(.tp-orbit-ring) {
+    width: 19px;
+    height: 19px;
+  }
+
+  .tm-hero .tm-orbit-badge .tp-orbit-ring text {
+    font-size: 8.4px;
+  }
+
+  .tm-chip--locations {
+    top: 124px;
+    right: 0;
+    padding: 8px 11px;
+    font-size: 0.64rem;
+  }
+
+  .tm-chip--team {
+    bottom: 18px;
+    left: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .tm-hero .tp-hero-title {
+    font-size: clamp(3.2rem, 14.5vw, 4.6rem);
+  }
+
+  .tm-hero .tp-title-mask--accent {
+    padding-right: 24px;
+  }
+
+  .tm-hero .tp-title-spark svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .tm-collage {
+    height: 462px;
+  }
+
+  .tm-hero-card--main {
+    top: 16px;
+    width: 59%;
+    border-radius: 22px 22px 68px 22px;
+  }
+
+  .tm-hero-card--side {
+    bottom: 48px;
+    width: 52%;
+    border-radius: 18px;
+  }
+
+  .tp-orbit-badge.tm-orbit-badge {
+    top: 10px;
+    right: 4%;
+    width: 76px;
+    height: 76px;
+  }
+
+  .tm-chip--locations {
+    top: 98px;
+    right: 0;
+    padding: 9px 12px;
+    font-size: 0.64rem;
+  }
+
+  .tm-chip--team {
+    bottom: 12px;
+    left: 0;
+  }
+}
+
+@media (max-width: 390px) {
+  .tm-collage {
+    height: 436px;
+  }
+
+  .tm-hero-card--side {
+    bottom: 44px;
+  }
+
+  .tp-orbit-badge.tm-orbit-badge {
+    width: 70px;
+    height: 70px;
+  }
+
+  .tm-chip--locations {
+    top: 90px;
+    padding: 8px 10px;
+    font-size: 0.6rem;
+  }
+
+  .tm-chip--team {
+    bottom: 8px;
+    padding: 7px 12px 7px 7px;
+  }
+
+  .tm-chip--team small {
+    display: none;
+  }
+
+  .tm-chip--team .tp-float-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-hero-card img {
+    transition-duration: 0.001ms !important;
+  }
+
+  .tm-hero-card:hover img {
+    transform: none;
+  }
 }

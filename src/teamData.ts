@@ -35,7 +35,7 @@ export const leaders: Leader[] = [
       "Leading LPI with a clear vision for Myanmar’s power infrastructure and the team behind it.",
     bio: [
       "Thaw Zin leads Linear Power International as Managing Director, with a vision for Myanmar’s power infrastructure development.",
-      "Under his leadership, LPI brings together 60 team members across trading, engineering and services — supporting customers from its head office in Yangon, branches in Mandalay and Myeik, and its service centre.",
+      "Under his leadership, LPI brings together 60 team members across trading, engineering and services , supporting customers from its head office in Yangon, branches in Mandalay and Myeik, and its service centre.",
     ],
     focus: ["Corporate leadership", "Power infrastructure", "Strategic direction"],
     image: "team/thaw-zin.jpg",
@@ -50,7 +50,7 @@ export const leaders: Leader[] = [
       "Power systems engineering and project management, from early planning through to delivery.",
     bio: [
       "Sheet Maung is a Director at Linear Power International, with expertise in power systems engineering and project management.",
-      "His role connects technical engineering with the delivery of power projects — part of a team that has completed more than 120 projects for over 80 customers.",
+      "His role connects technical engineering with the delivery of power projects , part of a team that has completed more than 120 projects for over 80 customers.",
     ],
     focus: ["Power systems", "Project management", "Technical delivery"],
     image: "team/sheet-maung.jpg",

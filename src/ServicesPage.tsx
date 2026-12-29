@@ -321,14 +321,14 @@ function ServicesIntro() {
           >
             <p className="tp-lead">
               Since 2010 we’ve grown from equipment trading into a full-service
-              power and marine engineering company — three business areas working
+              power and marine engineering company , three business areas working
               as one team.
             </p>
             <p>
               Our service department alone is 36 people strong, backed by sales,
               parts, accounts, purchasing and logistics. From a single standby
               generator to a 12MW power plant, the same people stay with the work
-              from survey to handover — and long after.
+              from survey to handover , and long after.
             </p>
             <ul className="sp-areas" aria-label="Our three business areas">
               <li>
@@ -413,7 +413,7 @@ function ServicesExpertise() {
             viewport={{ once: true, margin: "-80px" }}
           >
             <p>
-              Six connected services — used on their own, or brought together as
+              Six connected services , used on their own, or brought together as
               one turn-key package. Jump straight to what you need.
             </p>
             <nav className="sp-jump" aria-label="Jump to a service">
@@ -526,7 +526,7 @@ function ServicesProcess() {
             </h2>
             <p>
               No hand-offs between sales, design and site. One team owns the
-              outcome from the first survey to the last service visit — so
+              outcome from the first survey to the last service visit , so
               decisions are made quickly and nothing gets lost in translation.
             </p>
             <a href="./#contact" className="tp-btn tp-btn--lime">
@@ -605,7 +605,7 @@ function ServicesPartners() {
           >
             <p>
               We supply, install and service equipment from manufacturers we know
-              inside out — backed by genuine spare parts, authorised distribution
+              inside out , backed by genuine spare parts, authorised distribution
               and technical support.
             </p>
             <ul className="sp-partner-notes">
@@ -680,7 +680,7 @@ function ServicesFeatured() {
           >
             <p>
               From a 10 × 2MW gas plant in Dawei to a village micro-grid and a
-              city centralised power system — explore a selection of our 120+
+              city centralised power system , explore a selection of our 120+
               delivered projects.
             </p>
             <a href="projects.html" className="tp-btn tp-btn--green">
@@ -759,7 +759,7 @@ function ServicesCta() {
             </h2>
             <p>
               Tell us the load, the site and the constraints. We’ll come back with
-              a practical scope — whether that’s a single generator, a service
+              a practical scope , whether that’s a single generator, a service
               contract or a full turn-key plant.
             </p>
             <div className="tp-cta-actions">

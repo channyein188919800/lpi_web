@@ -4,17 +4,14 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
-  type MouseEvent,
 } from "react";
 import {
   AnimatePresence,
   MotionConfig,
   motion,
   useInView,
-  useMotionValue,
   useReducedMotion,
   useScroll,
-  useSpring,
   useTransform,
   type Variants,
 } from "framer-motion";
@@ -101,7 +98,7 @@ function TeamHeader() {
   return (
     <header className={`tp-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="tp-container tp-header-inner">
-        <a href="./#home" className="tp-brand" aria-label="Linear Power International — home">
+        <a href="./#home" className="tp-brand" aria-label="Linear Power International , home">
           <img src={asset("company-logo.png")} alt="" className="tp-brand-logo" />
           <span className="tp-brand-text">
             <strong>LINEAR POWER</strong>
@@ -185,55 +182,30 @@ function TeamHeader() {
 /*                                    Hero                                    */
 /* -------------------------------------------------------------------------- */
 
-function Hero({ onOpenLeader }: { onOpenLeader: (index: number) => void }) {
+function Hero() {
   const reduceMotion = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const smoothX = useSpring(pointerX, { stiffness: 70, damping: 18, mass: 0.6 });
-  const smoothY = useSpring(pointerY, { stiffness: 70, damping: 18, mass: 0.6 });
-
-  const mainX = useTransform(smoothX, [-0.5, 0.5], [-14, 14]);
-  const mainY = useTransform(smoothY, [-0.5, 0.5], [-10, 10]);
-  const sideX = useTransform(smoothX, [-0.5, 0.5], [20, -20]);
-  const sideY = useTransform(smoothY, [-0.5, 0.5], [12, -12]);
-  const roundX = useTransform(smoothX, [-0.5, 0.5], [-8, 8]);
-  const roundY = useTransform(smoothY, [-0.5, 0.5], [8, -8]);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const collageY = useTransform(scrollYProgress, [0, 1], [0, 70]);
-  const watermarkY = useTransform(scrollYProgress, [0, 1], [0, 130]);
-
-  const handlePointerMove = (event: MouseEvent<HTMLElement>) => {
-    if (reduceMotion) return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    pointerX.set((event.clientX - bounds.left) / bounds.width - 0.5);
-    pointerY.set((event.clientY - bounds.top) / bounds.height - 0.5);
-  };
-
-  const resetPointer = () => {
-    pointerX.set(0);
-    pointerY.set(0);
-  };
+  const visualY = useTransform(scrollYProgress, [0, 1], [0, 72]);
+  const watermarkY = useTransform(scrollYProgress, [0, 1], [0, 96]);
 
   const titleDelay = reduceMotion ? 0 : 0.12;
 
   return (
-    <section
-      id="top"
-      ref={heroRef}
-      className="tp-hero"
-      onMouseMove={handlePointerMove}
-      onMouseLeave={resetPointer}
-    >
+    <section id="top" ref={heroRef} className="tp-hero tm-hero">
       <div className="tp-hero-grid" aria-hidden="true" />
       <div className="tp-hero-orb tp-hero-orb--one" aria-hidden="true" />
       <div className="tp-hero-orb tp-hero-orb--two" aria-hidden="true" />
 
-      <motion.div className="tp-hero-watermark" style={{ y: watermarkY }} aria-hidden="true">
+      <motion.div
+        className="tp-hero-watermark"
+        style={{ y: reduceMotion ? 0 : watermarkY }}
+        aria-hidden="true"
+      >
         PEOPLE
       </motion.div>
 
@@ -287,8 +259,8 @@ function Hero({ onOpenLeader }: { onOpenLeader: (index: number) => void }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: titleDelay + 0.35 }}
           >
-            Engineers, planners and technicians — one team, built to turn ambitious
-            energy ideas into reliable power across Myanmar.
+            Engineers, planners and technicians — one team, built to turn
+            ambitious energy ideas into reliable power across Myanmar.
           </motion.p>
 
           <motion.div
@@ -314,14 +286,8 @@ function Hero({ onOpenLeader }: { onOpenLeader: (index: number) => void }) {
             transition={{ duration: 0.8, delay: titleDelay + 0.7 }}
           >
             <span className="tp-hero-avatars" aria-hidden="true">
-              {leaders.map((leader) => (
-                <img
-                  key={leader.id}
-                  src={asset(leader.image)}
-                  alt=""
-                  style={{ objectPosition: leader.imagePosition }}
-                />
-              ))}
+              <img src={asset("team/hero-controls.webp")} alt="" />
+              <img src={asset("team/hero-generator.webp")} alt="" />
             </span>
             <p>
               <strong>One connected team.</strong>
@@ -330,81 +296,53 @@ function Hero({ onOpenLeader }: { onOpenLeader: (index: number) => void }) {
           </motion.div>
         </div>
 
-        <motion.div className="tp-hero-visual" style={{ y: reduceMotion ? 0 : collageY }}>
-          <div className="tp-hero-collage">
-            <motion.button
-              type="button"
-              className="tp-hero-card tp-hero-card--main"
-              style={reduceMotion ? undefined : { x: mainX, y: mainY }}
+        <motion.div
+          className="tp-hero-visual"
+          style={{ y: reduceMotion ? 0 : visualY }}
+        >
+          <div className="tm-collage">
+            <motion.figure
+              className="tm-hero-card tm-hero-card--main"
               initial={{ opacity: 0, y: 54, rotate: -2.5 }}
               animate={{ opacity: 1, y: 0, rotate: 0 }}
               transition={{ duration: 0.95, ease: easeOut, delay: 0.25 }}
-              onClick={() => onOpenLeader(0)}
-              aria-label={`View ${leaders[0].name}'s profile`}
             >
               <img
-                src={asset(leaders[0].image)}
-                alt={`${leaders[0].name}, ${leaders[0].role}`}
-                style={{ objectPosition: leaders[0].imagePosition }}
+                src={asset("team/hero-controls.webp")}
+                alt="LPI engineer wiring a ComAp controller inside a control panel"
               />
               <span className="tp-hero-card-shade" aria-hidden="true" />
-              <span className="tp-hero-card-caption">
+              <figcaption className="tp-hero-card-caption">
                 <span className="tp-hero-card-index">01</span>
                 <span>
-                  <strong>{leaders[0].name}</strong>
-                  <small>{leaders[0].role}</small>
+                  <strong>Controls on site</strong>
+                  <small>Commissioning &amp; service</small>
                 </span>
-              </span>
-            </motion.button>
+              </figcaption>
+            </motion.figure>
 
-            <motion.button
-              type="button"
-              className="tp-hero-card tp-hero-card--side"
-              style={reduceMotion ? undefined : { x: sideX, y: sideY }}
+            <motion.figure
+              className="tm-hero-card tm-hero-card--side"
               initial={{ opacity: 0, y: 44, rotate: 3 }}
               animate={{ opacity: 1, y: 0, rotate: 0 }}
               transition={{ duration: 0.95, ease: easeOut, delay: 0.42 }}
-              onClick={() => onOpenLeader(1)}
-              aria-label={`View ${leaders[1].name}'s profile`}
             >
               <img
-                src={asset(leaders[1].image)}
-                alt={`${leaders[1].name}, ${leaders[1].role}`}
-                style={{ objectPosition: leaders[1].imagePosition }}
+                src={asset("team/hero-generator.webp")}
+                alt="Two LPI technicians servicing a PRAMAC generator in the workshop"
               />
               <span className="tp-hero-card-shade" aria-hidden="true" />
-              <span className="tp-hero-card-caption tp-hero-card-caption--compact">
+              <figcaption className="tp-hero-card-caption tp-hero-card-caption--compact">
                 <span className="tp-hero-card-index">02</span>
                 <span>
-                  <strong>{leaders[1].name}</strong>
-                  <small>{leaders[1].role}</small>
+                  <strong>Generator service</strong>
+                  <small>Hands-on maintenance</small>
                 </span>
-              </span>
-            </motion.button>
-
-            <motion.button
-              type="button"
-              className="tp-hero-card tp-hero-card--round"
-              style={reduceMotion ? undefined : { x: roundX, y: roundY }}
-              initial={{ opacity: 0, scale: 0.7 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.85, ease: easeOut, delay: 0.6 }}
-              onClick={() => onOpenLeader(2)}
-              aria-label={`View ${leaders[2].name}'s profile`}
-            >
-              <img
-                src={asset(leaders[2].image)}
-                alt={`${leaders[2].name}, ${leaders[2].role}`}
-                style={{ objectPosition: leaders[2].imagePosition }}
-              />
-              <span className="tp-hero-round-label">
-                <strong>{leaders[2].name}</strong>
-                <small>{leaders[2].role}</small>
-              </span>
-            </motion.button>
+              </figcaption>
+            </motion.figure>
 
             <motion.div
-              className="tp-orbit-badge"
+              className="tp-orbit-badge tm-orbit-badge"
               aria-hidden="true"
               initial={{ opacity: 0, scale: 0.5, rotate: -30 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
@@ -427,7 +365,7 @@ function Hero({ onOpenLeader }: { onOpenLeader: (index: number) => void }) {
             </motion.div>
 
             <motion.div
-              className="tp-float-chip tp-float-chip--team"
+              className="tp-float-chip tp-float-chip--team tm-chip--team"
               initial={{ opacity: 0, x: -24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, ease: easeOut, delay: 0.78 }}
@@ -442,7 +380,7 @@ function Hero({ onOpenLeader }: { onOpenLeader: (index: number) => void }) {
             </motion.div>
 
             <motion.div
-              className="tp-float-chip tp-float-chip--locations"
+              className="tp-float-chip tp-float-chip--locations tm-chip--locations"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: easeOut, delay: 0.9 }}
@@ -564,7 +502,7 @@ function StorySection() {
             </p>
             <p>
               Our 2023 company profile records 60 team members across four office
-              and service locations — one connected team supporting customers
+              and service locations , one connected team supporting customers
               nationwide, from first conversation to long-term service.
             </p>
           </motion.div>
@@ -631,7 +569,7 @@ function LeadershipSection({ onOpenLeader }: { onOpenLeader: (index: number) => 
           >
             <p>
               Different disciplines, one shared standard. Meet the three leaders
-              guiding LPI’s work — and the wider team behind every project.
+              guiding LPI’s work , and the wider team behind every project.
             </p>
             <span className="tp-select-hint">
               <Sparkles size={15} aria-hidden="true" />
@@ -755,7 +693,7 @@ function DisciplinesSection() {
             viewport={{ once: true, margin: "-80px" }}
           >
             A power project takes more than equipment. Our trading, engineering and
-            service teams work as one — sharing knowledge, solving problems and
+            service teams work as one , sharing knowledge, solving problems and
             staying accountable from first survey to final switch-on.
           </motion.p>
         </div>
@@ -926,8 +864,8 @@ function LifeSection() {
         >
           <motion.figure className="tp-bento-item tp-bento-field" variants={fadeUp}>
             <img
-              src={asset("optimized/engineering-team.webp")}
-              alt="LPI engineer servicing solar inverters and control panels on site"
+              src={asset("optimized/team-engineers.webp")}
+              alt="Three LPI engineers standing together at a power generation site"
               loading="lazy"
             />
             <figcaption>
@@ -1095,7 +1033,7 @@ function Footer() {
       <div className="tp-container">
         <div className="tp-footer-grid">
           <div className="tp-footer-brand">
-            <a href="./#home" className="tp-brand tp-brand--footer" aria-label="Linear Power International — home">
+            <a href="./#home" className="tp-brand tp-brand--footer" aria-label="Linear Power International , home">
               <img src={asset("company-logo.png")} alt="" className="tp-brand-logo" />
               <span className="tp-brand-text">
                 <strong>LINEAR POWER</strong>
@@ -1104,7 +1042,7 @@ function Footer() {
             </a>
             <p>
               Engineering practical power, solar, marine and control solutions for
-              Myanmar — backed by a team that stays with the work.
+              Myanmar , backed by a team that stays with the work.
             </p>
             <address>
               No 12, 2nd Street, Kan Kaw Yeik Thar 2, Zay Kabar Housing Complex,
@@ -1349,7 +1287,8 @@ export default function TeamPage() {
         </a>
         <SiteHeader current="team" />
         <main>
-          <Hero onOpenLeader={openLeader} />
+          <Hero />
+
           <Marquee />
           <StorySection />
           <LeadershipSection onOpenLeader={openLeader} />
