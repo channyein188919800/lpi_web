@@ -6,7 +6,7 @@ import { SiteFooter, SiteHeader } from './SiteChrome';
 import { 
   Zap, Sun, Ship, Settings, Phone, Mail, MapPin, 
   ChevronDown, Menu, X, ArrowRight, ArrowUpRight, Award, 
-  Package, Forklift, Wrench, Shield, Globe, Clock,
+  Package, Wrench, Shield, Globe, Clock,
   Battery, CircuitBoard, Power, Building2
 } from 'lucide-react';
 
@@ -828,7 +828,6 @@ function Footer() {
                 { name: 'About Us', href: 'about.html' },
                 { name: 'Services', href: 'services.html' },
                 { name: 'Success Projects', href: 'projects.html' },
-                { name: 'Products', href: '#products' },
                 { name: 'Our Team', href: 'team.html' },
                 { name: 'Contact', href: '#contact' },
                 { name: 'Company Profile (PDF)', href: 'https://www.lpimyanmar.com/Company%20Profile%202023%20final.pdf' },

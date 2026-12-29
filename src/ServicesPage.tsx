@@ -380,9 +380,9 @@ const serviceLinks: Record<string, { label: string; href: string }> = {
   "power-generation": { label: "See power projects", href: "projects.html?sector=power" },
   solar: { label: "See solar projects", href: "projects.html?sector=solar" },
   controls: { label: "Talk to our controls team", href: "./#contact" },
-  marine: { label: "Explore marine products", href: "./#products" },
+  marine: { label: "Talk to our team", href: "./#contact" },
   service: { label: "Talk to our service team", href: "./#contact" },
-  trading: { label: "Explore products", href: "./#products" },
+  trading: { label: "Talk to our team", href: "./#contact" },
 };
 
 function ServicesExpertise() {

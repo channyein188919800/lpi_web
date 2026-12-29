@@ -149,7 +149,6 @@ export function SiteFooter({ current = null }: { current?: NavKey | null }) {
     { name: "Control systems", href: "services.html#controls" },
     { name: "Marine engineering", href: "services.html#marine" },
     { name: "Service & maintenance", href: "services.html#service" },
-    { name: "Products", href: "./#products" },
   ];
 
   return (

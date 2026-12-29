@@ -1069,7 +1069,6 @@ function Footer() {
               <li><a href="services.html#solar">Solar &amp; hybrid</a></li>
               <li><a href="services.html#marine">Marine engineering</a></li>
               <li><a href="services.html#controls">Control systems</a></li>
-              <li><a href="./#products">Products</a></li>
             </ul>
           </div>
 
