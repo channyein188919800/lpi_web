@@ -299,8 +299,8 @@ function AboutSection() {
           >
             <div className="relative rounded-2xl overflow-hidden">
               <img
-                src={publicAsset('optimized/engineering-team.webp')}
-                alt="LPI engineer working on power control systems"
+                src={publicAsset('optimized/about-engineer-control.webp')}
+                alt="LPI engineer inspecting a generator control panel"
                 className="w-full h-[500px] object-cover"
                 loading="lazy"
                 decoding="async"
@@ -572,9 +572,9 @@ function TeamSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const team = [
-    { name: 'Thaw Zin', role: 'Managing Director', description: 'Leading LPI with vision for Myanmar\'s power infrastructure development.', photo: '/team/thaw-zin.jpg' },
-    { name: 'Sheet Maung', role: 'Director', description: 'Expert in power systems engineering and project management.', photo: '/team/sheet-maung.jpg' },
-    { name: 'Aye Chan Myo', role: 'Director', description: 'Specialist in marine engineering and international partnerships.', photo: '/team/aye-chan-myo.jpg' },
+    { name: 'Thaw Zin', role: 'Managing Director', description: 'Leading LPI with vision for Myanmar\'s power infrastructure development.', photo: publicAsset('team/thaw-zin.jpg') },
+    { name: 'Sheet Maung', role: 'Director', description: 'Expert in power systems engineering and project management.', photo: publicAsset('team/sheet-maung.jpg') },
+    { name: 'Aye Chan Myo', role: 'Director', description: 'Specialist in marine engineering and international partnerships.', photo: publicAsset('team/aye-chan-myo.jpg') },
   ];
 
   return (
