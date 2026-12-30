@@ -175,21 +175,99 @@ function Navbar() {
   const { scrollYProgress } = useScroll();
   const y = useTransform(scrollYProgress, [0, 0.3], [0, -60]);
   const opacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
-  const backgroundImage = publicAsset('optimized/hero-generator-hall.webp');
+  const backgroundImage = publicAsset('videos/home-hero-poster.webp');
+  const backgroundVideo = publicAsset('videos/home-hero.mp4');
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    let inView = true;
+
+    const applyPlaybackRate = () => {
+      video.defaultPlaybackRate = 0.8;
+      video.playbackRate = 0.8;
+    };
+
+    const syncPlayback = () => {
+      if (document.hidden || !inView) {
+        video.pause();
+        return;
+      }
+      video.muted = true;
+      applyPlaybackRate();
+      const playPromise = video.play();
+      if (playPromise) playPromise.catch(() => {});
+    };
+
+    applyPlaybackRate();
+    syncPlayback();
+
+    video.addEventListener('loadedmetadata', applyPlaybackRate);
+    video.addEventListener('loadeddata', syncPlayback);
+    video.addEventListener('canplay', syncPlayback);
+    video.addEventListener('play', applyPlaybackRate);
+    document.addEventListener('visibilitychange', syncPlayback);
+    window.addEventListener('pointerdown', syncPlayback, { passive: true });
+    window.addEventListener('touchstart', syncPlayback, { passive: true });
+    window.addEventListener('keydown', syncPlayback);
+    window.addEventListener('focus', syncPlayback);
+
+    let observer: IntersectionObserver | undefined;
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          inView = entry.isIntersecting;
+          syncPlayback();
+        },
+        { threshold: 0.08 },
+      );
+      observer.observe(video);
+    }
+
+    return () => {
+      video.removeEventListener('loadedmetadata', applyPlaybackRate);
+      video.removeEventListener('loadeddata', syncPlayback);
+      video.removeEventListener('canplay', syncPlayback);
+      video.removeEventListener('play', applyPlaybackRate);
+      document.removeEventListener('visibilitychange', syncPlayback);
+      window.removeEventListener('pointerdown', syncPlayback);
+      window.removeEventListener('touchstart', syncPlayback);
+      window.removeEventListener('keydown', syncPlayback);
+      window.removeEventListener('focus', syncPlayback);
+      observer?.disconnect();
+    };
+  }, []);
 
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-black">
       
-      {/* Background Image Layer */}
+      {/* Background Video Layer */}
       <div className="absolute inset-0">
         <img
           src={backgroundImage}
-          alt="Industrial generator hall with Mitsubishi power equipment"
-          className="absolute inset-0 w-full h-full object-cover scale-105"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover"
           loading="eager"
           fetchPriority="high"
           decoding="async"
+        />
+        <video
+          ref={videoRef}
+          className="home-hero-video absolute inset-0 w-full h-full object-cover"
+          src={backgroundVideo}
+          poster={backgroundImage}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          tabIndex={-1}
+          disablePictureInPicture
         />
         
         <div
